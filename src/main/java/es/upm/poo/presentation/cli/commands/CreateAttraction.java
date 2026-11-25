@@ -47,6 +47,7 @@ public class CreateAttraction implements Command {
         Attraction newAttraction = new Attraction(params.getString(1),
                 params.getInteger(3), params.getInteger(2));
         Attraction createdAttraction = this.attractionService.create(newAttraction);
+        this.zoneService.addAttraction(zone,createdAttraction);
         zone.addAttraction(createdAttraction);
         this.view.showItem(createdAttraction);
     }

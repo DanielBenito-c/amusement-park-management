@@ -13,12 +13,11 @@ import java.util.List;
 public class CreatePark implements Command {
     private final View view;
     private final ParkService parkService;
-    private final ZoneService zoneService;
 
-    public CreatePark(View view, ParkService parkService, ZoneService zoneService) {
+
+    public CreatePark(View view, ParkService parkService) {
         this.view = view;
         this.parkService = parkService;
-        this.zoneService = zoneService;
     }
 
     @Override
@@ -47,13 +46,6 @@ public class CreatePark implements Command {
                 params.getLocalTime(2), params.getLocalTime(3),
                 params.getString(4), params.getString(5));
         Park createdPark = this.parkService.create(newPark);
-        this.registerZones(createdPark);
         this.view.showItem(createdPark);
-    }
-
-    private void registerZones(Park park) {
-        for (Zone zone : park.getZones()) {
-            this.zoneService.create(zone);
-        }
     }
 }

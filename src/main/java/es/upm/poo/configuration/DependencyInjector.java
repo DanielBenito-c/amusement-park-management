@@ -71,7 +71,7 @@ public class DependencyInjector {
         this.commandLineInterface.add(new FindUsersEmailByName(this.view, this.userService));
         this.commandLineInterface.add(new DeleteUser(this.view,this.userService));
         this.commandLineInterface.add(new CreateConsent(this.view,this.consentService,this.userService));
-        this.commandLineInterface.add(new CreatePark(this.view, this.parkService, this.zoneService));
+        this.commandLineInterface.add(new CreatePark(this.view, this.parkService));
         this.commandLineInterface.add(new FindAllParks(this.view, this.parkService));
         this.commandLineInterface.add(new CreateZone(this.view, this.zoneService, this.parkService));
         this.commandLineInterface.add(new FindAllZones(this.view, this.zoneService));
