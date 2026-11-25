@@ -44,7 +44,7 @@ public class CreateZone implements Command {
     @Override
     public void execute(CommandParams params) {
         Park park = this.parkService.readPark(params.getLong(0));
-        Zone createdZone = park.addZone(params.getString(1), params.getString(2));
+        Zone createdZone = this.parkService.addZone(park,params.getString(1), params.getString(2));
         this.zoneService.create(createdZone);
         this.view.showItem(createdZone);
     }

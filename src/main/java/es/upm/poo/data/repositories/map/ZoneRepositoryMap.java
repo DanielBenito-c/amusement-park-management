@@ -13,6 +13,6 @@ public class ZoneRepositoryMap extends GenericRepositoryMap<Zone> implements Zon
 
     @Override
     public void addAttraction(Zone zone, Attraction createdAttraction) {
-
+        zone.addAttraction(createdAttraction);
     }
 }
