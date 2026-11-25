@@ -32,6 +32,8 @@ public class TicketRepositoryMap extends GenericRepositoryMap<Ticket> implements
 
     @Override
     public List<String> countVisitsByYear(int year) {
+        //TODO 1º Habría que haberse evitado usar el findAll() del repositorio
+        // 2º Habría que haberse creado un servicio y CLI porque el resultado es una
         Map<String, Long> visitsByEmail = this.findAll().stream()
                 .filter(ticket -> ticket.getUser() != null
                         && ticket.getValidDate() != null
