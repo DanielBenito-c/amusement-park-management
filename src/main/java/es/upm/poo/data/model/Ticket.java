@@ -8,13 +8,13 @@ public class Ticket {
     private Long id;
     private User user;
     private Park park;
-    private TicketType ticketType;
+    private TicketType type;
     private BigDecimal price;
     private LocalDate purchaseDate;
     private LocalDate validDate;
 
-    public Ticket(TicketType ticketType, BigDecimal price, LocalDate purchaseDate,LocalDate validDate) {
-        this.setTicketType(ticketType);
+    public Ticket(TicketType type, BigDecimal price, LocalDate purchaseDate, LocalDate validDate) {
+        this.setType(type);
         this.setPrice(price);
         this.setPurchaseDate(purchaseDate);
         this.setValidDate(validDate);
@@ -50,15 +50,15 @@ public class Ticket {
         this.park = park;
     }
 
-    public TicketType getTicketType() {
-        return this.ticketType;
+    public TicketType getType() {
+        return this.type;
     }
 
-    public void setTicketType(TicketType ticketType) {
-        if (ticketType == null) {
+    public void setType(TicketType type) {
+        if (type == null) {
             throw new IllegalArgumentException("ticketType es obligatorio");
         }
-        this.ticketType = ticketType;
+        this.type = type;
     }
 
     public BigDecimal getPrice() {
@@ -113,7 +113,7 @@ public class Ticket {
         return "Ticket{id=" + this.id
                 + ", userId=" + (this.user == null ? null : this.user.getId())
                 + ", parkId=" + (this.park == null ? null : this.park.getId())
-                + ", ticketType=" + this.ticketType
+                + ", ticketType=" + this.type
                 + ", price=" + this.price
                 + ", purchaseDate=" + this.purchaseDate
                 + ", validDate=" + this.validDate + '}';

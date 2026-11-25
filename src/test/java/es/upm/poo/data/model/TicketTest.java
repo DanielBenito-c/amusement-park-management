@@ -43,7 +43,7 @@ class TicketTest {
         assertNull(ticket.getId());
         assertNull(ticket.getUser());
         assertNull(ticket.getPark());
-        assertEquals(Ticket.TicketType.STANDARD, ticket.getTicketType());
+        assertEquals(Ticket.TicketType.STANDARD, ticket.getType());
         assertEquals(PRICE, ticket.getPrice());
         assertEquals(PURCHASE_DATE, ticket.getPurchaseDate());
         assertEquals(VALID_DATE, ticket.getValidDate());
@@ -155,12 +155,12 @@ class TicketTest {
     void testSettersUpdateTicketValues() {
         Ticket ticket = this.createTicket();
 
-        ticket.setTicketType(Ticket.TicketType.FAST_PASS);
+        ticket.setType(Ticket.TicketType.FAST_PASS);
         ticket.setPrice(new BigDecimal("99.00"));
         ticket.setValidDate(LocalDate.of(2026, 1, 4));
         ticket.setPurchaseDate(LocalDate.of(2026, 1, 3));
 
-        assertEquals(Ticket.TicketType.FAST_PASS, ticket.getTicketType());
+        assertEquals(Ticket.TicketType.FAST_PASS, ticket.getType());
         assertEquals(new BigDecimal("99.00"), ticket.getPrice());
         assertEquals(LocalDate.of(2026, 1, 3), ticket.getPurchaseDate());
         assertEquals(LocalDate.of(2026, 1, 4), ticket.getValidDate());

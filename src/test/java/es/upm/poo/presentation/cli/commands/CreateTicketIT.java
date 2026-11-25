@@ -67,7 +67,7 @@ class CreateTicketIT {
         String output = this.runCommandAndCapture(context.commandLineInterface(), COMMAND);
 
         Ticket ticket = context.ticketRepository().read(1L).orElseThrow();
-        assertEquals(Ticket.TicketType.STANDARD, ticket.getTicketType());
+        assertEquals(Ticket.TicketType.STANDARD, ticket.getType());
         assertEquals(1L, ticket.getUser().getId());
         assertEquals(1L, ticket.getPark().getId());
         assertTrue(output.contains("ticketType=STANDARD"));

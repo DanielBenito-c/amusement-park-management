@@ -26,7 +26,7 @@ public class TicketRepositoryMap extends GenericRepositoryMap<Ticket> implements
                         && this.matches(ticket.getUser().getName(), normalizedUserName))
                 .filter(ticket -> ticket.getPark() != null
                         && this.matches(ticket.getPark().getName(), normalizedParkName))
-                .filter(ticket -> ticket.getTicketType() == ticketType)
+                .filter(ticket -> ticket.getType() == ticketType)
                 .toList();
     }
 
