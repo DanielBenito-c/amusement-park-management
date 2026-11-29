@@ -1,6 +1,6 @@
 package es.upm.poo.services;
 
-import es.upm.poo.data.model.Attraction;
+import es.upm.poo.data.model.Park;
 import es.upm.poo.data.model.Zone;
 import es.upm.poo.data.repositories.ParkRepository;
 import es.upm.poo.data.repositories.ZoneRepository;
@@ -31,7 +31,9 @@ public class ZoneService {
                 .orElseThrow(() -> new NotFoundException("zone not found with id: " + id));
     }
 
-    public void addAttraction(Zone zone, Attraction createdAttraction) {
-        this.zoneRepository.addAttraction(zone,createdAttraction);
+    public Zone addZone(Long parkId, String name, String theme) {
+        Park park = this.parkRepository.read(parkId)
+                .orElseThrow(() -> new NotFoundException("park not found with id: " + parkId));
+        return this.zoneRepository.create(this.parkRepository.addZone(park, name, theme));
     }
 }

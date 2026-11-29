@@ -1,11 +1,9 @@
 package es.upm.poo.presentation.cli.commands;
 
-import es.upm.poo.data.model.Park;
 import es.upm.poo.data.model.Zone;
 import es.upm.poo.presentation.cli.Command;
 import es.upm.poo.presentation.cli.CommandParams;
 import es.upm.poo.presentation.view.View;
-import es.upm.poo.services.ParkService;
 import es.upm.poo.services.ZoneService;
 
 import java.util.List;
@@ -13,12 +11,10 @@ import java.util.List;
 public class CreateZone implements Command {
     private final View view;
     private final ZoneService zoneService;
-    private final ParkService parkService;
 
-    public CreateZone(View view, ZoneService zoneService, ParkService parkService) {
+    public CreateZone(View view, ZoneService zoneService) {
         this.view = view;
         this.zoneService = zoneService;
-        this.parkService = parkService;
     }
 
     @Override
@@ -43,9 +39,8 @@ public class CreateZone implements Command {
 
     @Override
     public void execute(CommandParams params) {
-        Park park = this.parkService.readPark(params.getLong(0));
-        Zone createdZone = this.parkService.addZone(park,params.getString(1), params.getString(2));
-        this.zoneService.create(createdZone);
+        Zone createdZone = this.zoneService.addZone(params.getLong(0),
+                params.getString(1), params.getString(2));
         this.view.showItem(createdZone);
     }
 }
