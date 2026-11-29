@@ -83,7 +83,7 @@ package data {
     }
     class Ticket {
       - id: Long
-      - ticketType: TicketType
+      - type: TicketType
       - price: BigDecimal
       - purchaseDate: LocalDate
       - validDate: LocalDate

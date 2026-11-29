@@ -38,7 +38,7 @@ package data.models {
 
     class Ticket {
         -id : Long {Auto}
-        -ticketType : TicketType {Not Nullable}
+        -type : TicketType {Not Nullable}
         -price : BigDecimal {Not Nullable}
         -purchaseDate : LocalDate {Not Nullable}
         -validDate : LocalDate {Not Nullable}
