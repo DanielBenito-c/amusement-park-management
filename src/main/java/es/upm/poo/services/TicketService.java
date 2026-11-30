@@ -6,6 +6,9 @@ import es.upm.poo.data.repositories.TicketRepository;
 import es.upm.poo.data.repositories.UserRepository;
 
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 public class TicketService {
 
@@ -34,10 +37,16 @@ public class TicketService {
                 userName, parkName, ticketType);
     }
 
-    public List<String> countVisitsByYear(int year) {
+    public List<VisitCount> countVisitsByYear(int year) {
         if (year < 0) {
             throw new IllegalArgumentException("year cannot be negative: " + year);
         }
-        return this.ticketRepository.countVisitsByYear(year);
+        Map<String, Long> visitsByEmail = this.ticketRepository.findByValidDateYear(year).stream()
+                .filter(ticket -> ticket.getUser() != null)
+                .collect(Collectors.groupingBy(ticket -> ticket.getUser().getEmail(),
+                        TreeMap::new, Collectors.counting()));
+        return visitsByEmail.entrySet().stream()
+                .map(entry -> new VisitCount(entry.getKey(), year, entry.getValue()))
+                .toList();
     }
 }

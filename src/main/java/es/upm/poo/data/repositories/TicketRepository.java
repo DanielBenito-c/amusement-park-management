@@ -8,5 +8,6 @@ public interface TicketRepository extends GenericRepository<Ticket> {
     List<Ticket> findByUserNameAndParkNameAndTicketType(String userName, String parkName,
                                                         Ticket.TicketType ticketType);
 
-    List<String> countVisitsByYear(int year);
+    List<Ticket> findByValidDateYear(int year);
+
 }
