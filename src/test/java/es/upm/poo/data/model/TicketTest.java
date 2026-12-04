@@ -152,6 +152,23 @@ class TicketTest {
     }
 
     @Test
+    void testSettersRejectInvalidValuesAndKeepPreviousData() {
+        Ticket ticket = this.createTicket();
+
+        assertThrows(IllegalArgumentException.class, () -> ticket.setType(null));
+        assertThrows(IllegalArgumentException.class, () -> ticket.setPrice(null));
+        assertThrows(IllegalArgumentException.class,
+                () -> ticket.setPrice(new BigDecimal("-0.01")));
+        assertThrows(IllegalArgumentException.class, () -> ticket.setPurchaseDate(null));
+        assertThrows(IllegalArgumentException.class, () -> ticket.setValidDate(null));
+
+        assertEquals(Ticket.TicketType.STANDARD, ticket.getType());
+        assertEquals(PRICE, ticket.getPrice());
+        assertEquals(PURCHASE_DATE, ticket.getPurchaseDate());
+        assertEquals(VALID_DATE, ticket.getValidDate());
+    }
+
+    @Test
     void testSettersUpdateTicketValues() {
         Ticket ticket = this.createTicket();
 

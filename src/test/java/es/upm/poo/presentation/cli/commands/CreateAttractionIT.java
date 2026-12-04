@@ -34,7 +34,7 @@ class CreateAttractionIT {
         AttractionRepositoryMap attractionRepository = new AttractionRepositoryMap();
         AttractionService attractionService = new AttractionService(attractionRepository, zoneRepository);
         CommandLineInterface commandLineInterface = new CommandLineInterface(view);
-        commandLineInterface.add(new CreateAttraction(view, attractionService, zoneService));
+        commandLineInterface.add(new CreateAttraction(view, attractionService));
         commandLineInterface.add(new FindAllAttractions(view, attractionService));
         return new TestContext(commandLineInterface, zoneRepository, attractionRepository);
     }

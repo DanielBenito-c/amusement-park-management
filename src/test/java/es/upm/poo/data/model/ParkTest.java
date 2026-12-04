@@ -98,6 +98,23 @@ class ParkTest {
     }
 
     @Test
+    void testSettersRejectInvalidValuesAndKeepPreviousData() {
+        Park park = this.createPark();
+
+        assertThrows(IllegalArgumentException.class, () -> park.setName(null));
+        assertThrows(IllegalArgumentException.class, () -> park.setName("   "));
+        assertThrows(IllegalArgumentException.class, () -> park.setAddress(null));
+        assertThrows(IllegalArgumentException.class, () -> park.setAddress("   "));
+        assertThrows(IllegalArgumentException.class, () -> park.setOpeningTime(null));
+        assertThrows(IllegalArgumentException.class, () -> park.setClosingTime(null));
+
+        assertEquals(NAME, park.getName());
+        assertEquals(ADDRESS, park.getAddress());
+        assertEquals(OPENING_TIME, park.getOpeningTime());
+        assertEquals(CLOSING_TIME, park.getClosingTime());
+    }
+
+    @Test
     void testSettersUpdateParkData() {
         Park park = this.createPark();
 

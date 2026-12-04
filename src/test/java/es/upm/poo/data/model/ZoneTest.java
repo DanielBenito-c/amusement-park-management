@@ -92,6 +92,19 @@ class ZoneTest {
     }
 
     @Test
+    void testSettersRejectInvalidValuesAndKeepPreviousData() {
+        Zone zone = this.createZone();
+
+        assertThrows(IllegalArgumentException.class, () -> zone.setName(null));
+        assertThrows(IllegalArgumentException.class, () -> zone.setName("   "));
+        assertThrows(IllegalArgumentException.class, () -> zone.setTheme(null));
+        assertThrows(IllegalArgumentException.class, () -> zone.setTheme("   "));
+
+        assertEquals(NAME, zone.getName());
+        assertEquals(THEME, zone.getTheme());
+    }
+
+    @Test
     void testSettersUpdateZoneData() {
         Zone zone = this.createZone();
 

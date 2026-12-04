@@ -2,6 +2,7 @@ package es.upm.poo.services;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 import es.upm.poo.data.model.User;
 import es.upm.poo.data.repositories.map.UserRepositoryMap;
@@ -149,6 +150,34 @@ class UserServiceIT {
         service.create(this.createUser("Daniel", EMAIL));
 
         assertTrue(service.findUsersByName("Laura").isEmpty());
+    }
+
+    @Test
+    void testFindUserEmailsByNameReturnsEmailsOfMatchingUsers() {
+        UserService service = this.createUserService();
+        service.create(this.createUser("Alice Johnson", "alice@spotify.com"));
+        service.create(this.createUser("Alicia Keys", "alicia@spotify.com"));
+        service.create(this.createUser("Marco Rossi", "marco@spotify.com"));
+
+        List<String> emails = service.findUserEmailsByName("ali");
+
+        assertEquals(Set.of("alice@spotify.com", "alicia@spotify.com"), Set.copyOf(emails));
+    }
+
+    @Test
+    void testFindUserEmailsByNameIgnoresCase() {
+        UserService service = this.createUserService();
+        service.create(this.createUser("Daniel", EMAIL));
+
+        assertEquals(List.of(EMAIL), service.findUserEmailsByName("DANIEL"));
+    }
+
+    @Test
+    void testFindUserEmailsByNameWithUnknownNameReturnsEmptyList() {
+        UserService service = this.createUserService();
+        service.create(this.createUser("Daniel", EMAIL));
+
+        assertTrue(service.findUserEmailsByName("Laura").isEmpty());
     }
 
     @Test

@@ -31,6 +31,45 @@ class ErrorHandlerTest {
         }
     }
 
+    private static class GenericFailureCommandLineInterface extends CommandLineInterface {
+        private int calls;
+
+        private GenericFailureCommandLineInterface() {
+            super(new View());
+        }
+
+        @Override
+        public boolean runCommands() {
+            this.calls++;
+            if (this.calls == 1) {
+                throw new IllegalStateException("unexpected");
+            }
+            return true;
+        }
+    }
+
+    @Test
+    void testHandlesUnexpectedErrorsShowsErrorAndKeepsRunningUntilExit() {
+        ErrorHandler errorHandler = new ErrorHandler();
+        GenericFailureCommandLineInterface commandLineInterface = new GenericFailureCommandLineInterface();
+        View view = new View();
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOutput = System.out;
+
+        try (PrintStream capturedOutput = new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setOut(capturedOutput);
+            errorHandler.handlesErrors(commandLineInterface, view);
+        } finally {
+            System.setOut(originalOutput);
+        }
+
+        String text = output.toString(StandardCharsets.UTF_8);
+        assertTrue(text.contains("ERROR (IllegalStateException)"));
+        assertTrue(text.contains("unexpected"));
+        assertTrue(text.contains("Hasta pronto!"));
+        assertEquals(2, commandLineInterface.calls);
+    }
+
     @Test
     void testHandlesErrorsShowsErrorAndKeepsRunningUntilExit() {
         ErrorHandler errorHandler = new ErrorHandler();

@@ -158,7 +158,7 @@ class CommandLineInterfaceIT {
         assertTrue(output.contains("find-user-by-email"));
         assertTrue(output.contains("create-consent"));
         assertTrue(output.contains("create-user#name,email,dateOfBirth,gender,[active]"));
-        assertTrue(output.contains("create-consent#userId,source,purpose,[grantedAt]"));
+        assertTrue(output.contains("create-consent#userId,source,purpose"));
     }
 
     @Test
@@ -253,12 +253,14 @@ class CommandLineInterfaceIT {
     }
 
     @Test
-    void testDeleteUserCommandWithUnknownIdKeepsExistingUser() {
+    void testDeleteUserCommandWithUnknownIdThrowsNotFoundAndKeepsExistingUser() {
         TestContext context = this.createContext();
         this.createUser(context.userService());
 
-        this.runCommandAndCapture(context.commandLineInterface(), "delete-user#99");
+        NotFoundException exception = assertThrows(NotFoundException.class,
+                () -> this.runCommandAndCapture(context.commandLineInterface(), "delete-user#99"));
 
+        assertTrue(exception.getMessage().contains("99"));
         assertEquals(1, context.userService().findAll().size());
     }
 

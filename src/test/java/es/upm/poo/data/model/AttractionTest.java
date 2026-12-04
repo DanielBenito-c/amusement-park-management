@@ -68,6 +68,22 @@ class AttractionTest {
     }
 
     @Test
+    void testSettersRejectInvalidValuesAndKeepPreviousData() {
+        Attraction attraction = this.createAttraction();
+
+        assertThrows(IllegalArgumentException.class, () -> attraction.setName(null));
+        assertThrows(IllegalArgumentException.class, () -> attraction.setName("   "));
+        assertThrows(IllegalArgumentException.class, () -> attraction.setMinHeightCm(-1));
+        assertThrows(IllegalArgumentException.class, () -> attraction.setCapacity(null));
+        assertThrows(IllegalArgumentException.class, () -> attraction.setCapacity(0));
+        assertThrows(IllegalArgumentException.class, () -> attraction.setCapacity(-1));
+
+        assertEquals(NAME, attraction.getName());
+        assertEquals(MIN_HEIGHT_CM, attraction.getMinHeightCm());
+        assertEquals(CAPACITY, attraction.getCapacity());
+    }
+
+    @Test
     void testSetNameStoresValue() {
         Attraction attraction = this.createAttraction();
 

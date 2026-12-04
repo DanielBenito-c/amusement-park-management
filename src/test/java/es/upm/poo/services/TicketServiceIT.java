@@ -15,6 +15,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TicketServiceIT {
@@ -27,7 +28,11 @@ class TicketServiceIT {
     }
 
     private Ticket createTicket(User user, Park park, Ticket.TicketType ticketType) {
-        Ticket ticket = new Ticket(ticketType, new BigDecimal("50.00"), PURCHASE_DATE, VALID_DATE);
+        return this.createTicket(user, park, ticketType, VALID_DATE);
+    }
+
+    private Ticket createTicket(User user, Park park, Ticket.TicketType ticketType, LocalDate validDate) {
+        Ticket ticket = new Ticket(ticketType, new BigDecimal("50.00"), PURCHASE_DATE, validDate);
         ticket.setUser(user);
         ticket.setPark(park);
         return ticket;
@@ -116,5 +121,64 @@ class TicketServiceIT {
                 "alice", "unknown", Ticket.TicketType.STANDARD).isEmpty());
         assertTrue(service.findByUserNameAndParkNameAndTicketType(
                 "alice", "magic", Ticket.TicketType.FAST_PASS).isEmpty());
+    }
+
+    @Test
+    void testCountVisitsByYearGroupsTicketsByEmailSortedByEmail() {
+        UserRepositoryMap userRepository = new UserRepositoryMap();
+        ParkRepositoryMap parkRepository = new ParkRepositoryMap();
+        TicketService service = new TicketService(new TicketRepositoryMap(), userRepository, parkRepository);
+        User alice = userRepository.create(new User("Alice Johnson", "alice@upm.es",
+                LocalDate.of(1996, 1, 1), User.Gender.FEMALE, true));
+        User marco = userRepository.create(new User("Marco Rossi", "marco@upm.es",
+                LocalDate.of(1996, 1, 1), User.Gender.MALE, true));
+        Park park = parkRepository.create(new Park("Park", "Address", LocalTime.of(9, 0),
+                LocalTime.of(20, 0), "Zone", "Theme"));
+
+        service.create(this.createTicket(alice, park, Ticket.TicketType.STANDARD));
+        service.create(this.createTicket(alice, park, Ticket.TicketType.FAST_PASS));
+        service.create(this.createTicket(marco, park, Ticket.TicketType.STANDARD));
+
+        List<VisitCount> visits = service.countVisitsByYear(VALID_DATE.getYear());
+
+        assertEquals(List.of(
+                new VisitCount("alice@upm.es", VALID_DATE.getYear(), 2),
+                new VisitCount("marco@upm.es", VALID_DATE.getYear(), 1)), visits);
+    }
+
+    @Test
+    void testCountVisitsByYearIgnoresTicketsFromOtherYears() {
+        UserRepositoryMap userRepository = new UserRepositoryMap();
+        ParkRepositoryMap parkRepository = new ParkRepositoryMap();
+        TicketService service = new TicketService(new TicketRepositoryMap(), userRepository, parkRepository);
+        User alice = userRepository.create(new User("Alice Johnson", "alice@upm.es",
+                LocalDate.of(1996, 1, 1), User.Gender.FEMALE, true));
+        Park park = parkRepository.create(new Park("Park", "Address", LocalTime.of(9, 0),
+                LocalTime.of(20, 0), "Zone", "Theme"));
+        service.create(this.createTicket(alice, park, Ticket.TicketType.STANDARD,
+                LocalDate.of(2027, 1, 2)));
+
+        assertTrue(service.countVisitsByYear(VALID_DATE.getYear()).isEmpty());
+    }
+
+    @Test
+    void testCountVisitsByYearIgnoresTicketsWithoutUser() {
+        TicketService service = new TicketService(new TicketRepositoryMap(),
+                new UserRepositoryMap(), new ParkRepositoryMap());
+        service.create(new Ticket(Ticket.TicketType.STANDARD, new BigDecimal("50.00"),
+                PURCHASE_DATE, VALID_DATE));
+
+        assertTrue(service.countVisitsByYear(VALID_DATE.getYear()).isEmpty());
+    }
+
+    @Test
+    void testCountVisitsByYearWithNegativeYearThrowsExceptionWithValue() {
+        TicketService service = new TicketService(new TicketRepositoryMap(),
+                new UserRepositoryMap(), new ParkRepositoryMap());
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> service.countVisitsByYear(-1));
+
+        assertTrue(exception.getMessage().contains("-1"));
     }
 }

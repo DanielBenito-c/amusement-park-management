@@ -5,7 +5,6 @@ import es.upm.poo.data.repositories.map.ParkRepositoryMap;
 import es.upm.poo.data.repositories.map.ZoneRepositoryMap;
 import es.upm.poo.presentation.cli.CommandLineInterface;
 import es.upm.poo.presentation.view.View;
-import es.upm.poo.services.ParkService;
 import es.upm.poo.services.ZoneService;
 import es.upm.poo.services.exceptions.NotFoundException;
 import org.junit.jupiter.api.Test;
@@ -27,13 +26,12 @@ class CreateZoneIT {
     private TestContext createContext() {
         View view = new View();
         ParkRepositoryMap parkRepository = new ParkRepositoryMap();
-        ParkService parkService = new ParkService(parkRepository);
         parkRepository.create(new Park("Park", "Address", LocalTime.of(9, 0),
                 LocalTime.of(20, 0), "Initial", "Theme"));
         ZoneRepositoryMap zoneRepository = new ZoneRepositoryMap();
         ZoneService zoneService = new ZoneService(zoneRepository, parkRepository);
         CommandLineInterface commandLineInterface = new CommandLineInterface(view);
-        commandLineInterface.add(new CreateZone(view, zoneService, parkService));
+        commandLineInterface.add(new CreateZone(view, zoneService));
         commandLineInterface.add(new FindAllZones(view, zoneService));
         return new TestContext(commandLineInterface, parkRepository, zoneRepository);
     }
