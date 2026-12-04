@@ -41,6 +41,12 @@ package presentation {
 
 package services {
   class XService
+  class VisitCount <<record>> {
+    - email: String
+    - year: int
+    - total: long
+    + toString(): String
+  }
 
   package "exceptions" as services_exceptions {
   }
