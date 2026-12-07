@@ -1,35 +1,37 @@
-# Parque de Atracciones
+# Amusement Park
 
-Aplicación de consola en Java para gestionar usuarios, consentimientos, parques, zonas, atracciones y tickets de un parque de atracciones. Proyecto académico de la **Universidad Politécnica de Madrid (UPM)**.
+**English** | [Español](README.es.md)
+
+A Java console application for managing users, consents, parks, zones, attractions, and tickets in an amusement park. Academic project of the **Universidad Politécnica de Madrid (UPM)**.
 
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-3.9+-C71A36?logo=apachemaven&logoColor=white)
 ![JUnit](https://img.shields.io/badge/JUnit-6.1.3-25A162?logo=junit5&logoColor=white)
 
-## Contexto académico
+## Academic context
 
-- **Universidad:** Universidad Politécnica de Madrid (UPM).
-- **Centro:** ETSISI (Escuela Técnica Superior de Ingeniería de Sistemas Informáticos).
-- **Grado:** Ingeniería de Software.
-- **Asignatura:** Programación Orientada a Objetos.
+- **University:** Universidad Politécnica de Madrid (UPM).
+- **School:** ETSISI (Escuela Técnica Superior de Ingeniería de Sistemas Informáticos).
+- **Degree:** Ingeniería de Software (Software Engineering).
+- **Course:** Programación Orientada a Objetos (Object-Oriented Programming).
 
-## Descripción
+## Overview
 
-La aplicación arranca una CLI interactiva con datos de ejemplo ya cargados y permite consultar y crear las entidades del dominio. Sigue una arquitectura por capas —presentación, servicios y datos— con repositorios en memoria e inyección de dependencias manual.
+The application starts an interactive CLI with sample data already loaded, and lets you query and create domain entities. It follows a layered architecture —presentation, services, and data— with in-memory repositories and manual dependency injection.
 
 > [!NOTE]
-> Los repositorios son en memoria (`HashMap`). Los cambios se pierden al salir y los datos de ejemplo se vuelven a cargar en cada arranque.
+> Repositories are in memory (`HashMap`). Changes are lost on exit, and the sample data is reloaded on every start.
 
-## Arquitectura
+## Architecture
 
-![Diagrama de arquitectura](docs/architecture.png)
+![Architecture diagram](docs/architecture.png)
 
-| Capa | Responsabilidad |
+| Layer | Responsibility |
 | --- | --- |
-| `configuration` | Arranque, inyección de dependencias y carga de datos de ejemplo (`Seeder`). |
-| `presentation` | CLI (`CommandLineInterface`, `Command` y comandos), vista con colores ANSI y manejo de errores. |
-| `services` | Reglas de negocio y validaciones: usuarios, consentimientos, parques, zonas, atracciones y tickets. |
-| `data` | Modelo de dominio y repositorios, con implementaciones en memoria sobre `GenericRepositoryMap`. |
+| `configuration` | Startup, dependency injection, and sample data loading (`Seeder`). |
+| `presentation` | CLI (`CommandLineInterface`, `Command`, and commands), ANSI-colored view, and error handling. |
+| `services` | Business rules and validation for users, consents, parks, zones, attractions, and tickets. |
+| `data` | Domain model and repositories, with in-memory implementations based on `GenericRepositoryMap`. |
 
 ```
 src/main/java/es/upm/poo/
@@ -37,62 +39,62 @@ src/main/java/es/upm/poo/
 ├── configuration/      DependencyInjector, Seeder
 ├── data/
 │   ├── model/          Park, Zone, Attraction, Ticket, Consent, User
-│   └── repositories/   interfaces e implementaciones en memoria (map/)
+│   └── repositories/   interfaces and in-memory implementations (map/)
 ├── presentation/       ErrorHandler, cli/, view/, exceptions/
-└── services/           servicios de dominio y VisitCount
+└── services/           domain services and VisitCount
 ```
 
-Fuente PlantUML: [`docs/architecture.puml`](docs/architecture.puml).
+PlantUML source: [`docs/architecture.puml`](docs/architecture.puml).
 
-## Modelo de dominio
+## Domain model
 
-![Modelo de dominio](docs/parqueAtracciones.png)
+![Domain model](docs/parqueAtracciones.png)
 
-- Un `Park` se divide en una o más `Zone`, y cada zona agrupa cero o más `Attraction`.
-- Un `Ticket` pertenece a un `User` y da acceso a un `Park`.
-- Un `Consent` se asocia a un `User` y registra su finalidad y fecha de otorgamiento.
+- A `Park` is divided into one or more `Zone`s, and each zone groups zero or more `Attraction`s.
+- A `Ticket` belongs to a `User` and grants access to a `Park`.
+- A `Consent` is associated with a `User` and records its purpose and grant date.
 
-Detalle de la entidad `User`:
+`User` entity detail:
 
-<img src="docs/user.png" alt="Detalle de la entidad User" width="460">
+<img src="docs/user.png" alt="User entity detail" width="460">
 
-Fuentes PlantUML: [`docs/parqueAtracciones.puml`](docs/parqueAtracciones.puml) y [`docs/user.puml`](docs/user.puml).
+PlantUML sources: [`docs/parqueAtracciones.puml`](docs/parqueAtracciones.puml) and [`docs/user.puml`](docs/user.puml).
 
-## Requisitos
+## Requirements
 
-- **JDK 21** o superior (configurado en `pom.xml` mediante `maven.compiler.release`).
-- **Maven 3.9** o superior.
+- **JDK 21** or later (set in `pom.xml` through `maven.compiler.release`).
+- **Maven 3.9** or later.
 
-## Compilación y ejecución
+## Build and run
 
-Compilar y ejecutar los tests:
+Compile and run the tests:
 
 ```bash
 mvn clean package
 ```
 
-Arrancar la aplicación desde la terminal:
+Start the application from the terminal:
 
 ```bash
 mvn -q compile exec:java -Dexec.mainClass="es.upm.poo.App"
 ```
 
-También puedes abrir el proyecto en IntelliJ IDEA y ejecutar `es.upm.poo.App#main`.
+You can also open the project in IntelliJ IDEA and run `es.upm.poo.App#main`.
 
-## Uso de la CLI
+## CLI usage
 
-Cada orden tiene el formato `comando#parametro1,parametro2,...`: el comando y sus parámetros se separan con `#`, y los parámetros entre sí con `,`.
+Every command uses the format `command#parameter1,parameter2,...`: the command and its parameters are separated by `#`, and parameters are separated from each other by `,`.
 
 > [!IMPORTANT]
-> Los parámetros son posicionales: no se pueden omitir los obligatorios intermedios. Los opcionales solo pueden indicarse al final.
+> Parameters are positional: required parameters cannot be skipped. Optional parameters can only be provided at the end.
 
 > [!TIP]
-> El comando `help` muestra todos los comandos disponibles con su firma y una descripción.
+> The `help` command lists every available command with its signature and a description.
 
-Ejemplos con los datos de ejemplo precargados:
+Examples using the preloaded sample data:
 
 > [!NOTE]
-> Al arrancar, `Seeder` carga 5 usuarios, 5 parques con 6 zonas en total, 7 atracciones, 5 consentimientos y 5 tickets. Los identificadores empiezan en `1`.
+> On startup, `Seeder` loads 5 users, 5 parks with 6 zones in total, 7 attractions, 5 consents, and 5 tickets. Identifiers start at `1`.
 
 ```text
 help
@@ -111,37 +113,37 @@ find-visits-by-year#2026
 exit
 ```
 
-### Comandos disponibles
+### Available commands
 
-| Comando | Parámetros | Descripción |
+| Command | Parameters | Description |
 | --- | --- | --- |
-| `help` | — | Muestra la ayuda. |
-| `exit` | — | Termina la ejecución. |
-| `create-user` | `name,email,dateOfBirth,gender[,active]` | Crea un usuario. |
-| `find-all-users` | — | Lista todos los usuarios. |
-| `read-user` | `id` | Devuelve un usuario por su id. |
-| `find-user-by-email` | `email` | Devuelve un usuario por su email. |
-| `find-users-by-name` | `name` | Usuarios cuyo nombre contiene el texto indicado. |
-| `find-users-email-by-name` | `name` | Emails de los usuarios cuyo nombre contiene el texto indicado. |
-| `delete-user` | `id` | Borra un usuario por su id. |
-| `create-consent` | `userId,source,purpose` | Crea un consentimiento para un usuario. |
-| `create-park` | `name,address,openingTime,closingTime,zoneName,zoneTheme` | Crea un parque con una zona inicial. |
-| `find-all-parks` | — | Lista todos los parques. |
-| `create-zone` | `parkId,name,theme` | Crea una zona en un parque. |
-| `find-all-zones` | — | Lista todas las zonas. |
-| `create-attraction` | `zoneId,name,capacity[,minHeightCm]` | Crea una atracción en una zona. |
-| `find-all-attractions` | — | Lista todas las atracciones. |
-| `create-ticket` | `userId,parkId,ticketType,price,purchaseDate,validDate` | Crea un ticket para un usuario y un parque. |
-| `find-all-tickets` | — | Lista todos los tickets. |
-| `find-tickets-by-user-park-type` | `userName,parkName,ticketType` | Tickets de un usuario y parque con el tipo indicado. |
-| `find-visits-by-year` | `year` | Visitas por email de cada usuario en el año indicado. |
+| `help` | — | Shows the help. |
+| `exit` | — | Terminates execution. |
+| `create-user` | `name,email,dateOfBirth,gender[,active]` | Creates a user. |
+| `find-all-users` | — | Lists all users. |
+| `read-user` | `id` | Returns a user by id. |
+| `find-user-by-email` | `email` | Returns a user by email. |
+| `find-users-by-name` | `name` | Users whose name contains the given text. |
+| `find-users-email-by-name` | `name` | Emails of users whose name contains the given text. |
+| `delete-user` | `id` | Deletes a user by id. |
+| `create-consent` | `userId,source,purpose` | Creates a consent for a user. |
+| `create-park` | `name,address,openingTime,closingTime,zoneName,zoneTheme` | Creates a park with an initial zone. |
+| `find-all-parks` | — | Lists all parks. |
+| `create-zone` | `parkId,name,theme` | Creates a zone in a park. |
+| `find-all-zones` | — | Lists all zones. |
+| `create-attraction` | `zoneId,name,capacity[,minHeightCm]` | Creates an attraction in a zone. |
+| `find-all-attractions` | — | Lists all attractions. |
+| `create-ticket` | `userId,parkId,ticketType,price,purchaseDate,validDate` | Creates a ticket for a user and a park. |
+| `find-all-tickets` | — | Lists all tickets. |
+| `find-tickets-by-user-park-type` | `userName,parkName,ticketType` | Tickets for a user and park with the given type. |
+| `find-visits-by-year` | `year` | Visits per email for each user in the given year. |
 
-### Formatos de entrada
+### Input formats
 
-- Fechas: ISO-8601, por ejemplo `2026-03-05` (`LocalDate`).
-- Horas: `HH:mm`, por ejemplo `09:30` (`LocalTime`).
-- Precios: decimal con punto, por ejemplo `55.00` (`BigDecimal`).
-- Enumerados (sensibles a mayúsculas):
+- Dates: ISO-8601, for example `2026-03-05` (`LocalDate`).
+- Times: `HH:mm`, for example `09:30` (`LocalTime`).
+- Prices: decimal with a dot, for example `55.00` (`BigDecimal`).
+- Enums (case-sensitive):
   - `gender`: `MALE`, `FEMALE`, `NON_BINARY`, `OTHER`, `PREFER_NOT_TO_SAY`.
   - `ticketType`: `STANDARD`, `FAST_PASS`.
   - `purpose`: `BASIC`, `MARKETING`, `ALL`.
@@ -152,12 +154,12 @@ exit
 mvn test
 ```
 
-Maven Surefire ejecuta tanto las pruebas unitarias `*Test` como las de integración `*IT`. La suite cubre modelo, repositorios, servicios, comandos, CLI y errores de presentación con JUnit Jupiter.
+Maven Surefire runs both `*Test` unit tests and `*IT` integration tests. The suite covers the model, repositories, services, commands, CLI, and presentation errors with JUnit Jupiter.
 
-## Documentación
+## Documentation
 
-- [`docs/architecture.png`](docs/architecture.png) — arquitectura por capas.
-- [`docs/parqueAtracciones.png`](docs/parqueAtracciones.png) — modelo de dominio.
-- [`docs/user.png`](docs/user.png) — detalle de `User`.
-- [`docs/*.puml`](docs) — fuentes PlantUML de los diagramas.
-- [`AGENTS.md`](AGENTS.md) — convenciones de estilo y arquitectura del repositorio.
+- [`docs/architecture.png`](docs/architecture.png) — layered architecture.
+- [`docs/parqueAtracciones.png`](docs/parqueAtracciones.png) — domain model.
+- [`docs/user.png`](docs/user.png) — `User` detail.
+- [`docs/*.puml`](docs) — PlantUML sources for the diagrams.
+- [`AGENTS.md`](AGENTS.md) — repository style and architecture conventions.
